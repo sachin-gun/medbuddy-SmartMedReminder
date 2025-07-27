@@ -1,0 +1,591 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DB1E7782E41B2ED00EEB996 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 0DB1E7772E41B2ED00EEB996 /* FirebaseAuth */; };
+		0DB1E77A2E41B2ED00EEB996 /* FirebaseAuthCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 0DB1E7792E41B2ED00EEB996 /* FirebaseAuthCombine-Community */; };
+		0DB1E77C2E41B2ED00EEB996 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0DB1E77B2E41B2ED00EEB996 /* FirebaseCore */; };
+		0DB1E77E2E41B2ED00EEB996 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 0DB1E77D2E41B2ED00EEB996 /* FirebaseFirestore */; };
+		0DB1E7802E41B2ED00EEB996 /* FirebaseFirestoreCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 0DB1E77F2E41B2ED00EEB996 /* FirebaseFirestoreCombine-Community */; };
+		0DC828262E57EFD900D89B86 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0DC828252E57EFD900D89B86 /* WidgetKit.framework */; };
+		0DC828282E57EFD900D89B86 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0DC828272E57EFD900D89B86 /* SwiftUI.framework */; };
+		0DC828392E57EFDB00D89B86 /* MedBuddyExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0DC828232E57EFD800D89B86 /* MedBuddyExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0DC828372E57EFDB00D89B86 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3BC78E3C2E38E0AD00B477C1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0DC828222E57EFD800D89B86;
+			remoteInfo = MedBuddyExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0DC8283E2E57EFDB00D89B86 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0DC828392E57EFDB00D89B86 /* MedBuddyExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0DC828232E57EFD800D89B86 /* MedBuddyExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MedBuddyExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0DC828252E57EFD900D89B86 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		0DC828272E57EFD900D89B86 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		3BC78E442E38E0AD00B477C1 /* Prescibe Scanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Prescibe Scanner.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		0DC8283A2E57EFDB00D89B86 /* Exceptions for "MedBuddy" folder in "MedBuddyExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 0DC828222E57EFD800D89B86 /* MedBuddyExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0DC828292E57EFD900D89B86 /* MedBuddy */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0DC8283A2E57EFDB00D89B86 /* Exceptions for "MedBuddy" folder in "MedBuddyExtension" target */,
+			);
+			path = MedBuddy;
+			sourceTree = "<group>";
+		};
+		3BC78E462E38E0AD00B477C1 /* Prescibe Scanner */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Prescibe Scanner";
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0DC828202E57EFD800D89B86 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0DC828282E57EFD900D89B86 /* SwiftUI.framework in Frameworks */,
+				0DC828262E57EFD900D89B86 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3BC78E412E38E0AD00B477C1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0DB1E7782E41B2ED00EEB996 /* FirebaseAuth in Frameworks */,
+				0DB1E77E2E41B2ED00EEB996 /* FirebaseFirestore in Frameworks */,
+				0DB1E77C2E41B2ED00EEB996 /* FirebaseCore in Frameworks */,
+				0DB1E7802E41B2ED00EEB996 /* FirebaseFirestoreCombine-Community in Frameworks */,
+				0DB1E77A2E41B2ED00EEB996 /* FirebaseAuthCombine-Community in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0DC828242E57EFD900D89B86 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0DC828252E57EFD900D89B86 /* WidgetKit.framework */,
+				0DC828272E57EFD900D89B86 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		3BC78E3B2E38E0AD00B477C1 = {
+			isa = PBXGroup;
+			children = (
+				3BC78E462E38E0AD00B477C1 /* Prescibe Scanner */,
+				0DC828292E57EFD900D89B86 /* MedBuddy */,
+				0DC828242E57EFD900D89B86 /* Frameworks */,
+				3BC78E452E38E0AD00B477C1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3BC78E452E38E0AD00B477C1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3BC78E442E38E0AD00B477C1 /* Prescibe Scanner.app */,
+				0DC828232E57EFD800D89B86 /* MedBuddyExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0DC828222E57EFD800D89B86 /* MedBuddyExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0DC8283B2E57EFDB00D89B86 /* Build configuration list for PBXNativeTarget "MedBuddyExtension" */;
+			buildPhases = (
+				0DC8281F2E57EFD800D89B86 /* Sources */,
+				0DC828202E57EFD800D89B86 /* Frameworks */,
+				0DC828212E57EFD800D89B86 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				0DC828292E57EFD900D89B86 /* MedBuddy */,
+			);
+			name = MedBuddyExtension;
+			packageProductDependencies = (
+			);
+			productName = MedBuddyExtension;
+			productReference = 0DC828232E57EFD800D89B86 /* MedBuddyExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3BC78E432E38E0AD00B477C1 /* Prescibe Scanner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3BC78E542E38E0AF00B477C1 /* Build configuration list for PBXNativeTarget "Prescibe Scanner" */;
+			buildPhases = (
+				3BC78E402E38E0AD00B477C1 /* Sources */,
+				3BC78E412E38E0AD00B477C1 /* Frameworks */,
+				3BC78E422E38E0AD00B477C1 /* Resources */,
+				0DC8283E2E57EFDB00D89B86 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0DC828382E57EFDB00D89B86 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3BC78E462E38E0AD00B477C1 /* Prescibe Scanner */,
+			);
+			name = "Prescibe Scanner";
+			packageProductDependencies = (
+				0DB1E7772E41B2ED00EEB996 /* FirebaseAuth */,
+				0DB1E7792E41B2ED00EEB996 /* FirebaseAuthCombine-Community */,
+				0DB1E77B2E41B2ED00EEB996 /* FirebaseCore */,
+				0DB1E77D2E41B2ED00EEB996 /* FirebaseFirestore */,
+				0DB1E77F2E41B2ED00EEB996 /* FirebaseFirestoreCombine-Community */,
+			);
+			productName = "Prescibe Scanner";
+			productReference = 3BC78E442E38E0AD00B477C1 /* Prescibe Scanner.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3BC78E3C2E38E0AD00B477C1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 1630;
+				TargetAttributes = {
+					0DC828222E57EFD800D89B86 = {
+						CreatedOnToolsVersion = 16.4;
+					};
+					3BC78E432E38E0AD00B477C1 = {
+						CreatedOnToolsVersion = 16.3;
+					};
+				};
+			};
+			buildConfigurationList = 3BC78E3F2E38E0AD00B477C1 /* Build configuration list for PBXProject "Prescibe Scanner" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3BC78E3B2E38E0AD00B477C1;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0DB1E7762E41B2ED00EEB996 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3BC78E452E38E0AD00B477C1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3BC78E432E38E0AD00B477C1 /* Prescibe Scanner */,
+				0DC828222E57EFD800D89B86 /* MedBuddyExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0DC828212E57EFD800D89B86 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3BC78E422E38E0AD00B477C1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0DC8281F2E57EFD800D89B86 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3BC78E402E38E0AD00B477C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0DC828382E57EFDB00D89B86 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0DC828222E57EFD800D89B86 /* MedBuddyExtension */;
+			targetProxy = 0DC828372E57EFDB00D89B86 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0DC8283C2E57EFDB00D89B86 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 78JZS6XRF4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MedBuddy/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MedBuddy;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sachin.medbuddy.MedBuddy;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0DC8283D2E57EFDB00D89B86 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 78JZS6XRF4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MedBuddy/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MedBuddy;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sachin.medbuddy.MedBuddy;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3BC78E522E38E0AF00B477C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 4RNJ45M6GX;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3BC78E532E38E0AF00B477C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 4RNJ45M6GX;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3BC78E552E38E0AF00B477C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 78JZS6XRF4;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Prescibe-Scanner-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MediBuddy;
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "This app adds your prescription schedule to your calendar for reminders.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "This app needs camera access to scan prescription text for medication management.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "This app uses Face ID to securely log you in to your prescription manager.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app needs microphone access for video recording features.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This app needs photo library access to save scanned prescription images.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = "armv7 camera";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sachin.medbuddy;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3BC78E562E38E0AF00B477C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 78JZS6XRF4;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Prescibe-Scanner-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MediBuddy;
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "This app adds your prescription schedule to your calendar for reminders.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "This app needs camera access to scan prescription text for medication management.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "This app uses Face ID to securely log you in to your prescription manager.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app needs microphone access for video recording features.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This app needs photo library access to save scanned prescription images.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = "armv7 camera";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sachin.medbuddy;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0DC8283B2E57EFDB00D89B86 /* Build configuration list for PBXNativeTarget "MedBuddyExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0DC8283C2E57EFDB00D89B86 /* Debug */,
+				0DC8283D2E57EFDB00D89B86 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3BC78E3F2E38E0AD00B477C1 /* Build configuration list for PBXProject "Prescibe Scanner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3BC78E522E38E0AF00B477C1 /* Debug */,
+				3BC78E532E38E0AF00B477C1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3BC78E542E38E0AF00B477C1 /* Build configuration list for PBXNativeTarget "Prescibe Scanner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3BC78E552E38E0AF00B477C1 /* Debug */,
+				3BC78E562E38E0AF00B477C1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0DB1E7762E41B2ED00EEB996 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0DB1E7772E41B2ED00EEB996 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0DB1E7762E41B2ED00EEB996 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		0DB1E7792E41B2ED00EEB996 /* FirebaseAuthCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0DB1E7762E41B2ED00EEB996 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseAuthCombine-Community";
+		};
+		0DB1E77B2E41B2ED00EEB996 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0DB1E7762E41B2ED00EEB996 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		0DB1E77D2E41B2ED00EEB996 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0DB1E7762E41B2ED00EEB996 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		0DB1E77F2E41B2ED00EEB996 /* FirebaseFirestoreCombine-Community */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0DB1E7762E41B2ED00EEB996 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseFirestoreCombine-Community";
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3BC78E3C2E38E0AD00B477C1 /* Project object */;
+}
