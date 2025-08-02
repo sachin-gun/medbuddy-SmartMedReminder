@@ -1187,3 +1187,5 @@ struct MedicalService {
 #Preview("Authentication Sheet") {
     AuthenticationSheet(loginManager: LoginManager())
 } 
+// Enhanced login functionality
+// TODO: Add biometric authentication
