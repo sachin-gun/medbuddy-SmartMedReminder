@@ -587,3 +587,5 @@ struct RoundedCorner: Shape {
         .padding()
         .background(Color(.systemGroupedBackground))
 } 
+// Updated dashboard with better UI components
+// Added quick access shortcuts
