@@ -980,3 +980,5 @@ extension TextScanner: AVCaptureVideoDataOutputSampleBufferDelegate {
 #Preview("Empty State View - Filter") {
     EmptyStateView(searchText: "", selectedFilter: .delayed)
 }
+// Prescription scanning functionality
+// Integration with camera and OCR
