@@ -145,3 +145,5 @@ class NotificationManager: NSObject, ObservableObject {
         // You can show an in-app alert here if needed
     }
 } 
+// Notification system for medication reminders
+// Calendar integration added
