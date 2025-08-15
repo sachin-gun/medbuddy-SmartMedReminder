@@ -735,3 +735,5 @@ struct ImagePicker: UIViewControllerRepresentable {
 #Preview("Help View") {
     HelpView()
 } 
+// User profile management
+// Settings and preferences
