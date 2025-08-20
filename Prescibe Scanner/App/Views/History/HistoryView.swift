@@ -157,4 +157,5 @@ struct HistoryItemView: View {
             
             try? context.save()
         }
-} 
+} // History tracking for prescriptions
+// Search and filter functionality
