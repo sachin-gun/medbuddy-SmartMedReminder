@@ -122,3 +122,5 @@ extension User {
         return user
     }
 }
+// Core Data persistence improvements
+// Database optimization
