@@ -117,4 +117,5 @@ struct DoctorSpecialtyIcon {
             return "stethoscope"
         }
     }
-} 
+} // Doctor models and data structures
+// Medical professional information
