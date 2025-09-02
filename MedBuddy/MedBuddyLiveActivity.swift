@@ -78,3 +78,5 @@ extension MedBuddyAttributes.ContentState {
     MedBuddyAttributes.ContentState.smiley
     MedBuddyAttributes.ContentState.starEyes
 }
+// Widget functionality for MedBuddy
+// Live activities and app intents
