@@ -32,4 +32,5 @@ class CalendarManager {
             }
         }
     }
-} 
+} // Calendar integration improvements
+// Medication scheduling enhancements
