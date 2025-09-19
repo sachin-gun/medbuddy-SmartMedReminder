@@ -13,18 +13,18 @@ struct LoginView: View {
     
     var body: some View {
         ZStack {
-            // Clean background
+ 
             Color(.systemBackground)
             .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Header Section
+         
                 VStack(spacing: 32) {
                 Spacer()
                 
-                    // Logo and Title
+              
                     VStack(spacing: 24) {
-                        // App Icon
+                   
                     ZStack {
                             RoundedRectangle(cornerRadius: 24)
                                 .fill(
@@ -58,9 +58,9 @@ struct LoginView: View {
                 }
                 .padding(.horizontal, 32)
                 
-                // Quick Access Section
+            
                 VStack(spacing: 20) {
-                    // Quick Access Actions
+              
                     VStack(spacing: 12) {
                         
                         VStack(spacing: 8) {
@@ -95,9 +95,9 @@ struct LoginView: View {
                 }
                 .padding(.horizontal, 24)
                 
-                // Authentication Options
+            
                 VStack(spacing: 16) {
-                    // Face ID Button
+                  
                     if loginManager.isBiometricsAvailable {
                         ModernAuthButton(
                             icon: "faceid",
@@ -110,7 +110,7 @@ struct LoginView: View {
                         .opacity(loginManager.hasPreviouslyLoggedIn() ? 1.0 : 0.6)
                     }
                     
-                    // Email Sign In Button
+     
                     ModernAuthButton(
                         icon: "envelope.fill",
                         title: "Sign in with Email",
@@ -123,8 +123,7 @@ struct LoginView: View {
                 .padding(.horizontal, 24)
                 
                 Spacer()
-                
-                // Footer
+ 
                 VStack(spacing: 16) {
                     Text("By signing in, you agree to our")
                         .font(.system(size: 12, weight: .medium))
@@ -132,13 +131,13 @@ struct LoginView: View {
                     
                     HStack(spacing: 24) {
                         Button("Privacy Policy") {
-                            // Handle privacy policy
+      
                         }
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(.blue)
                         
                         Button("Terms of Service") {
-                            // Handle terms of service
+           
                         }
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(.blue)
@@ -148,7 +147,7 @@ struct LoginView: View {
             }
         }
         .onAppear {
-            // Auto-authenticate with Face ID if available and user has previously logged in
+
             if loginManager.isBiometricsAvailable && loginManager.hasPreviouslyLoggedIn() {
                 loginManager.authenticate()
             }
@@ -173,7 +172,6 @@ struct LoginView: View {
     }
 }
 
-// MARK: - Modern Auth Button Component
 struct ModernAuthButton: View {
     let icon: String
     let title: String
@@ -183,7 +181,7 @@ struct ModernAuthButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 16) {
-                // Icon
+     
                 ZStack {
                     RoundedRectangle(cornerRadius: 12)
                         .fill(Color.blue.opacity(0.1))
@@ -194,7 +192,7 @@ struct ModernAuthButton: View {
                         .foregroundColor(.blue)
                 }
                 
-                // Text Content
+      
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .font(.system(size: 16, weight: .semibold))
@@ -207,7 +205,7 @@ struct ModernAuthButton: View {
                 
                 Spacer()
                 
-                // Arrow
+         
                 Image(systemName: "chevron.right")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.secondary)
@@ -227,7 +225,7 @@ struct ModernAuthButton: View {
     }
 }
 
-// MARK: - Authentication Sheet
+
 struct AuthenticationSheet: View {
     @ObservedObject var loginManager: LoginManager
     @Environment(\.dismiss) private var dismiss
@@ -236,7 +234,7 @@ struct AuthenticationSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // Header
+       
                 VStack(spacing: 24) {
                     Image(systemName: isSignUp ? "person.crop.circle.badge.plus" : "person.crop.circle")
                         .font(.system(size: 60))
@@ -256,14 +254,14 @@ struct AuthenticationSheet: View {
                 .padding(.top, 40)
                 .padding(.horizontal, 32)
                 
-                // Form
+   
                 ScrollView {
                     VStack(spacing: 24) {
                         if isSignUp {
-                            // Sign Up Form
+                  
                             SignUpForm(loginManager: loginManager, dismiss: dismiss)
                         } else {
-                            // Sign In Form
+    
                             SignInForm(loginManager: loginManager, dismiss: dismiss)
                         }
                     }
@@ -273,7 +271,7 @@ struct AuthenticationSheet: View {
                 
                 Spacer()
                 
-                // Toggle between Sign In and Sign Up
+         
                 HStack {
                     Text(isSignUp ? "Already have an account?" : "Don't have an account?")
                         .font(.subheadline)
@@ -302,7 +300,7 @@ struct AuthenticationSheet: View {
     }
 }
 
-// MARK: - Sign In Form
+
 struct SignInForm: View {
     @ObservedObject var loginManager: LoginManager
     let dismiss: DismissAction
@@ -314,7 +312,7 @@ struct SignInForm: View {
     
     var body: some View {
         VStack(spacing: 20) {
-                // Email Field
+   
             ModernTextField(
                 title: "Email",
                 text: $email,
@@ -322,7 +320,7 @@ struct SignInForm: View {
                 icon: "envelope"
             )
             
-            // Password Field
+      
             ModernSecureField(
                 title: "Password",
                 text: $password,
@@ -330,7 +328,7 @@ struct SignInForm: View {
                 icon: "lock"
             )
             
-            // Sign In Button
+ 
             Button(action: signIn) {
                 HStack {
                     if loginManager.isLoading {
@@ -372,7 +370,7 @@ struct SignInForm: View {
     }
 }
 
-// MARK: - Sign Up Form
+
 struct SignUpForm: View {
     @ObservedObject var loginManager: LoginManager
     let dismiss: DismissAction
@@ -398,12 +396,12 @@ struct SignUpForm: View {
     
     var body: some View {
         VStack(spacing: 20) {
-            // Progress Indicator
+           
             ProgressView(value: Double(currentStep), total: 4)
                 .progressViewStyle(LinearProgressViewStyle(tint: .blue))
                 .padding(.horizontal, 32)
             
-            // Form Steps
+     
             Group {
                     switch currentStep {
                     case 0:
@@ -420,7 +418,7 @@ struct SignUpForm: View {
                 }
             .animation(.easeInOut(duration: 0.3), value: currentStep)
             
-            // Navigation Buttons
+  
             HStack(spacing: 16) {
                 if currentStep > 0 {
                     Button("Back") {
@@ -526,7 +524,7 @@ struct SignUpForm: View {
                 icon: "lock"
             )
             
-            // Validation messages
+
             if !password.isEmpty && password != confirmPassword {
                 Text("Passwords do not match")
                     .font(.caption)
@@ -589,7 +587,7 @@ struct SignUpForm: View {
                 }
             }
             
-            // Validation message
+
             if !age.isEmpty && Int(age) == nil {
                 Text("Please enter a valid age")
                     .font(.caption)
@@ -649,7 +647,7 @@ struct SignUpForm: View {
                 icon: "heart"
             )
             
-            // Validation messages
+
             if !height.isEmpty && Double(height) == nil {
                 Text("Please enter a valid height")
                     .font(.caption)
@@ -723,7 +721,7 @@ struct SignUpForm: View {
     }
 }
 
-// MARK: - Modern Text Field Component
+
 struct ModernTextField: View {
     let title: String
     @Binding var text: String
@@ -755,7 +753,7 @@ struct ModernTextField: View {
     }
 }
 
-// MARK: - Modern Secure Field Component
+
 struct ModernSecureField: View {
     let title: String
     @Binding var text: String
@@ -787,7 +785,7 @@ struct ModernSecureField: View {
     }
 }
 
-// MARK: - Quick Access Action Button
+
 struct QuickAccessActionButton: View {
     let icon: String
     let title: String
@@ -798,7 +796,7 @@ struct QuickAccessActionButton: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 16) {
-                // Icon
+    
                 ZStack {
                     RoundedRectangle(cornerRadius: 12)
                         .fill(color.opacity(0.1))
@@ -809,7 +807,7 @@ struct QuickAccessActionButton: View {
                         .foregroundColor(color)
                 }
                 
-                // Text Content
+       
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .font(.system(size: 16, weight: .semibold))
@@ -822,7 +820,7 @@ struct QuickAccessActionButton: View {
                 
                 Spacer()
                 
-                // Arrow
+    
                 Image(systemName: "chevron.right")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.secondary)
@@ -842,7 +840,7 @@ struct QuickAccessActionButton: View {
     }
 }
 
-// MARK: - Emergency Contacts Sheet
+
 struct EmergencyContactsSheet: View {
     @Environment(\.dismiss) private var dismiss
     
@@ -880,7 +878,7 @@ struct EmergencyContactsSheet: View {
     }
 }
 
-// MARK: - Doctor Finder Sheet
+
 struct DoctorFinderSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var selectedSpecialty: String = "All"
@@ -901,9 +899,9 @@ struct DoctorFinderSheet: View {
     var body: some View {
         NavigationView {
             VStack(spacing: 0) {
-                // Search and Filter Section
+         
                 VStack(spacing: 16) {
-                    // Search bar
+             
                     HStack {
                         Image(systemName: "magnifyingglass")
                             .foregroundColor(.secondary)
@@ -916,7 +914,7 @@ struct DoctorFinderSheet: View {
                     .background(Color(.systemGray6))
                     .cornerRadius(8)
                     
-                    // Specialty filter
+            
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
                             ForEach(["All"] + Doctor.specialties, id: \.self) { specialty in
@@ -939,7 +937,7 @@ struct DoctorFinderSheet: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 20)
                 
-                // Doctors list
+    
                 List {
                     ForEach(filteredDoctors, id: \.name) { doctor in
                         DoctorRow(doctor: doctor)
@@ -959,7 +957,7 @@ struct DoctorFinderSheet: View {
     }
 }
 
-// MARK: - Medical Services Sheet
+
 struct MedicalServicesSheet: View {
     @Environment(\.dismiss) private var dismiss
     
@@ -994,7 +992,7 @@ struct MedicalServicesSheet: View {
     }
 }
 
-// MARK: - Doctor Row Component
+
 struct DoctorRow: View {
     let doctor: Doctor
     
@@ -1059,7 +1057,7 @@ struct DoctorRow: View {
     }
 }
 
-// MARK: - Medical Service Row Component
+
 struct MedicalServiceRow: View {
     let service: MedicalService
     
@@ -1118,7 +1116,7 @@ struct MedicalServiceRow: View {
                 Spacer()
                 
                 Button("View Details") {
-                    // Navigate to service details
+    
                 }
                 .font(.system(size: 12, weight: .medium))
                         .foregroundColor(.blue)
@@ -1130,7 +1128,7 @@ struct MedicalServiceRow: View {
 
 
 
-// MARK: - Emergency Contact Data Row Component
+
 struct EmergencyContactDataRow: View {
     let contact: EmergencyContactData
     
@@ -1171,7 +1169,7 @@ struct EmergencyContactDataRow: View {
     }
 }
 
-// MARK: - Medical Service Model
+
 struct MedicalService {
     let name: String
     let type: String
@@ -1180,7 +1178,7 @@ struct MedicalService {
     let rating: String
 }
 
-// MARK: - Login View Previews
+
 #Preview("Login View") {
     LoginView(loginManager: LoginManager())
 }
@@ -1188,5 +1186,3 @@ struct MedicalService {
 #Preview("Authentication Sheet") {
     AuthenticationSheet(loginManager: LoginManager())
 } 
-// Enhanced login functionality
-// TODO: Add biometric authentication

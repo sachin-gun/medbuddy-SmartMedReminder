@@ -17,7 +17,7 @@ struct MedBuddyBundle: WidgetBundle {
     }
 }
 
-// MARK: - Emergency Widget
+
 struct MedBuddyEmergency: Widget {
     let kind: String = "MedBuddyEmergency"
 
@@ -32,7 +32,7 @@ struct MedBuddyEmergency: Widget {
     }
 }
 
-// MARK: - Overview Widget
+
 struct MedBuddyOverview: Widget {
     let kind: String = "MedBuddyOverview"
 
@@ -47,7 +47,7 @@ struct MedBuddyOverview: Widget {
     }
 }
 
-// MARK: - Emergency Widget View
+
 struct EmergencyWidgetView: View {
     let entry: SimpleEntry
     @Environment(\.widgetFamily) var family
@@ -66,7 +66,7 @@ struct SmallEmergencyWidget: View {
     
     var body: some View {
         ZStack {
-            // Background gradient
+       
             LinearGradient(
                 colors: [Color.red.opacity(0.8), Color.orange.opacity(0.6)],
                 startPoint: .topLeading,
@@ -74,7 +74,7 @@ struct SmallEmergencyWidget: View {
             )
             
             VStack(spacing: 8) {
-                // Header
+   
                 HStack {
                     Image(systemName: "phone.circle.fill")
                         .font(.system(size: 20, weight: .bold))
@@ -89,7 +89,7 @@ struct SmallEmergencyWidget: View {
                 
                 Spacer()
                 
-                // Emergency number
+      
                 VStack(spacing: 4) {
                     Text("Emergency")
                         .font(.system(size: 10, weight: .medium))
@@ -106,7 +106,7 @@ struct SmallEmergencyWidget: View {
                 
                 Spacer()
                 
-                // Contact info
+       
                 HStack {
                     Image(systemName: "person.2.fill")
                         .font(.system(size: 12))
@@ -130,7 +130,7 @@ struct MediumEmergencyWidget: View {
             Color(.systemBackground)
             
             VStack(spacing: 0) {
-                // Header
+    
                 HStack {
                     HStack(spacing: 8) {
                         Image(systemName: "phone.circle.fill")
@@ -158,7 +158,7 @@ struct MediumEmergencyWidget: View {
                 Divider()
                     .padding(.horizontal, 16)
                 
-                // Emergency numbers grid
+
                 LazyVGrid(columns: [
                     GridItem(.flexible()),
                     GridItem(.flexible())
@@ -197,7 +197,7 @@ struct EmergencyNumberCard: View {
     }
 }
 
-// MARK: - Overview Widget View
+
 struct OverviewWidgetView: View {
     let entry: SimpleEntry
     @Environment(\.widgetFamily) var family
@@ -219,7 +219,7 @@ struct MediumOverviewWidget: View {
             Color(.systemBackground)
             
             VStack(spacing: 0) {
-                // Header
+  
                 HStack {
                     HStack(spacing: 8) {
                         Image(systemName: "heart.fill")
@@ -243,7 +243,7 @@ struct MediumOverviewWidget: View {
                 Divider()
                     .padding(.horizontal, 16)
                 
-                // Health stats
+ 
                 HStack(spacing: 16) {
                     HealthStatCard(
                         icon: "pills.fill",
@@ -281,7 +281,7 @@ struct LargeOverviewWidget: View {
             Color(.systemBackground)
             
             VStack(spacing: 0) {
-                // Header
+
                 HStack {
                     HStack(spacing: 8) {
                         Image(systemName: "heart.fill")
@@ -305,7 +305,7 @@ struct LargeOverviewWidget: View {
                 Divider()
                     .padding(.horizontal, 20)
                 
-                // Health summary
+
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Today's Summary")
                         .font(.system(size: 16, weight: .semibold))
@@ -362,7 +362,7 @@ struct LargeOverviewWidget: View {
                 Divider()
                     .padding(.horizontal, 20)
                 
-                // Quick health tips
+    
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Health Tip")
                         .font(.system(size: 14, weight: .semibold))

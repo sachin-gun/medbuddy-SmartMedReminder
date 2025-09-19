@@ -10,7 +10,7 @@ struct SplashView: View {
     
     var body: some View {
         ZStack {
-            // Background Gradient
+
             LinearGradient(
                 gradient: Gradient(colors: [
                     Color.blue.opacity(0.9),
@@ -22,10 +22,10 @@ struct SplashView: View {
             )
             .ignoresSafeArea()
             
-            // Animated Background Elements
+      
             GeometryReader { geometry in
                 ZStack {
-                    // Floating circles
+        
                     ForEach(0..<6) { index in
                         Circle()
                             .fill(Color.white.opacity(0.1))
@@ -47,11 +47,11 @@ struct SplashView: View {
             VStack(spacing: 30) {
                 Spacer()
                 
-                // Logo and Title Section
+      
                 VStack(spacing: 24) {
-                    // Animated Logo
+         
                     ZStack {
-                        // Outer glow
+        
                         Circle()
                             .fill(Color.white.opacity(0.2))
                             .frame(width: 140, height: 140)
@@ -62,12 +62,12 @@ struct SplashView: View {
                                 value: showingPulse
                             )
                         
-                        // Main logo circle
+        
                         Circle()
                             .fill(Color.white.opacity(0.3))
                             .frame(width: 120, height: 120)
                         
-                        // App icon
+       
                         Image(systemName: "pills.fill")
                             .font(.system(size: 50, weight: .bold))
                             .foregroundColor(.white)
@@ -77,7 +77,7 @@ struct SplashView: View {
                     .scaleEffect(logoScale)
                     .opacity(logoOpacity)
                     
-                    // Title and Subtitle
+
                     VStack(spacing: 12) {
                         Text("MediBuddy")
                             .font(.system(size: 32, weight: .bold, design: .rounded))
@@ -93,9 +93,9 @@ struct SplashView: View {
                 
                 Spacer()
                 
-                // Loading Progress
+       
                 VStack(spacing: 16) {
-                    // Progress Bar
+        
                     ZStack(alignment: .leading) {
                         RoundedRectangle(cornerRadius: 4)
                             .fill(Color.white.opacity(0.3))
@@ -107,7 +107,7 @@ struct SplashView: View {
                             .animation(.easeInOut(duration: 0.5), value: progressValue)
                     }
                     
-                    // Loading Text
+   
                     Text("Initializing...")
                         .font(.system(size: 14, weight: .medium, design: .rounded))
                         .foregroundColor(.white.opacity(0.8))
@@ -115,8 +115,7 @@ struct SplashView: View {
                 .opacity(subtitleOpacity)
                 
                 Spacer()
-                
-                // Footer
+       
                 VStack(spacing: 8) {
                     Text("Version 1.0")
                         .font(.system(size: 12, weight: .medium, design: .rounded))
@@ -136,33 +135,31 @@ struct SplashView: View {
     }
     
     private func startAnimations() {
-        // Start pulse animation
+
         showingPulse = true
-        
-        // Logo animation
+ 
         withAnimation(.easeOut(duration: 0.8)) {
             logoScale = 1.0
             logoOpacity = 1.0
         }
-        
-        // Title animation
+
         withAnimation(.easeOut(duration: 0.6).delay(0.3)) {
             titleOpacity = 1.0
         }
         
-        // Subtitle animation
+
         withAnimation(.easeOut(duration: 0.6).delay(0.6)) {
             subtitleOpacity = 1.0
         }
         
-        // Progress animation
+
         withAnimation(.easeInOut(duration: 1.5).delay(0.9)) {
             progressValue = 1.0
         }
     }
 }
 
-// MARK: - Splash View Preview
+
 struct SplashView_Previews: PreviewProvider {
     static var previews: some View {
         SplashView()

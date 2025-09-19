@@ -52,7 +52,7 @@ struct ContentView: View {
     ContentView()
         .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
         .onAppear {
-            // Simulate authenticated state
+          
             let loginManager = LoginManager()
             loginManager.isAuthenticated = true
         }

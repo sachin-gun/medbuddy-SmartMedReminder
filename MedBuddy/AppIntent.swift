@@ -12,15 +12,15 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource { "MedBuddy Configuration" }
     static var description: IntentDescription { "Configure your medication widget preferences" }
 
-    // Widget display mode
+
     @Parameter(title: "Display Mode", default: "medications")
     var displayMode: String
     
-    // Emergency contact priority
+
     @Parameter(title: "Emergency Contact", default: "primary")
     var emergencyContact: String
     
-    // Medication reminder style
+ 
     @Parameter(title: "Reminder Style", default: "detailed")
     var reminderStyle: String
 }

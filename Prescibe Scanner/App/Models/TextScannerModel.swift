@@ -10,7 +10,6 @@ import AVFoundation
 import Vision
 import UIKit
 
-// MARK: - Text Scanner Model
 class TextScanner: NSObject, ObservableObject {
     private var captureSession: AVCaptureSession?
     private var previewLayer: AVCaptureVideoPreviewLayer?
@@ -51,10 +50,10 @@ class TextScanner: NSObject, ObservableObject {
     func setupCamera(on view: UIView) {
         print("Setting up camera...")
         
-        // Store reference to the view
+  
         currentView = view
         
-        // Check camera permission first
+      
         guard AVCaptureDevice.authorizationStatus(for: .video) == .authorized else {
             print("Camera not authorized")
             return
@@ -85,7 +84,7 @@ class TextScanner: NSObject, ObservableObject {
             return
         }
         
-        // Setup video data output for frame capture
+      
         videoDataOutput = AVCaptureVideoDataOutput()
         videoDataOutput?.setSampleBufferDelegate(self, queue: DispatchQueue.global(qos: .userInitiated))
         
@@ -124,7 +123,7 @@ class TextScanner: NSObject, ObservableObject {
     func restartCamera() {
         stopCamera()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            // Restart camera after a short delay
+ 
             if let view = self.currentView {
                 self.setupCamera(on: view)
             }
@@ -176,7 +175,7 @@ class TextScanner: NSObject, ObservableObject {
     }
 }
 
-// MARK: - AVCaptureVideoDataOutputSampleBufferDelegate
+
 extension TextScanner: AVCaptureVideoDataOutputSampleBufferDelegate {
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
         guard let imageBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }

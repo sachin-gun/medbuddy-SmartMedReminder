@@ -33,9 +33,9 @@ struct PrescriptionListView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // Search and Filter Bar
+          
                 VStack(spacing: 12) {
-                    // Search Bar
+
                     HStack {
                         Image(systemName: "magnifyingglass")
                             .foregroundColor(.secondary)
@@ -57,8 +57,6 @@ struct PrescriptionListView: View {
                     .padding(.vertical, 12)
                     .background(Color(.systemGray6))
                     .cornerRadius(12)
-                    
-                    // Filter Chips
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
                             ForEach(PrescriptionFilter.allCases, id: \.self) { filter in
@@ -78,7 +76,7 @@ struct PrescriptionListView: View {
                 .padding(.vertical, 12)
                 .background(Color(.systemBackground))
                 
-                // Prescriptions List
+    
                 if filteredPrescriptions.isEmpty {
                     EmptyStateView(searchText: searchText, selectedFilter: selectedFilter)
                 } else {
@@ -119,13 +117,13 @@ struct PrescriptionListView: View {
             do {
                 try viewContext.save()
             } catch {
-                // Handle error
+               
             }
         }
     }
 }
 
-// MARK: - Filter Chip
+
 struct FilterChip: View {
     let title: String
     let isSelected: Bool
@@ -152,7 +150,7 @@ struct FilterChip: View {
     }
 }
 
-// MARK: - Prescription Row View
+
 struct PrescriptionRowView: View {
     let prescription: Prescription
     let onTap: () -> Void
@@ -180,7 +178,7 @@ struct PrescriptionRowView: View {
     var body: some View {
         Button(action: onTap) {
             HStack(spacing: 12) {
-                // Status Icon
+           
                 ZStack {
                     Circle()
                         .fill(statusColor.opacity(0.15))
@@ -190,7 +188,7 @@ struct PrescriptionRowView: View {
                         .foregroundColor(statusColor)
                 }
                 
-                // Prescription Details
+            
                 VStack(alignment: .leading, spacing: 4) {
                     Text(prescription.name ?? "No Name")
                         .font(.headline)
@@ -219,7 +217,7 @@ struct PrescriptionRowView: View {
                 
                 Spacer()
                 
-                // Status Indicator
+           
                 VStack(alignment: .trailing, spacing: 4) {
                     if prescription.isActive && !prescription.isCompleted {
                         Text("Active")
@@ -256,7 +254,7 @@ struct PrescriptionRowView: View {
     }
 }
 
-// MARK: - Empty State View
+
 struct EmptyStateView: View {
     let searchText: String
     let selectedFilter: PrescriptionFilter
@@ -422,14 +420,14 @@ struct AddPrescriptionView: View {
             NotificationManager.shared.scheduleNotification(for: target)
             dismiss()
         } catch {
-            // Handle error
+    
         }
     }
     
     private func addToCalendar() {
         guard let prescription = prescription else { return }
         CalendarManager.shared.addEvent(for: prescription) { success in
-            // Optionally show a confirmation
+           
         }
     }
 }
@@ -444,13 +442,13 @@ struct ScanNameView: View {
     
     var body: some View {
         ZStack {
-            // Camera View
+     
             CameraView(scanner: scanner)
                 .ignoresSafeArea()
             
-            // Overlay
+     
             VStack {
-                // Top Bar
+             
                 HStack {
                     Button("Cancel") {
                         dismiss()
@@ -481,8 +479,7 @@ struct ScanNameView: View {
                 .padding()
                 
                 Spacer()
-                
-                // Instructions
+         
                 VStack(spacing: 12) {
                     Text("Scan Prescription Name")
                         .font(.title2.bold())
@@ -498,7 +495,7 @@ struct ScanNameView: View {
                 
                 Spacer()
                 
-                // Scanning animation (simplified)
+     
                 if isScanning {
                     Rectangle()
                         .fill(Color.blue.opacity(0.3))
@@ -512,7 +509,7 @@ struct ScanNameView: View {
                 
                 Spacer()
                 
-                // Scan Button
+      
                 Button(action: {
                     isScanning = true
                     scanner.startScanning { text in
@@ -558,7 +555,7 @@ struct ScanNameView: View {
     }
 }
 
-// MARK: - Camera Scanner View
+
 struct CameraScannerView: View {
     @Binding var scannedText: String
     @Environment(\.dismiss) private var dismiss
@@ -568,13 +565,12 @@ struct CameraScannerView: View {
     
     var body: some View {
         ZStack {
-            // Camera View
+        
             CameraView(scanner: scanner)
                 .ignoresSafeArea()
-            
-            // Overlay
+   
             VStack {
-                // Top Bar
+         
                 HStack {
                     Button("Cancel") {
                         dismiss()
@@ -605,8 +601,7 @@ struct CameraScannerView: View {
                 .padding()
                 
                 Spacer()
-                
-                // Scanning animation (simplified)
+             
                 if isScanning {
                     Rectangle()
                         .fill(Color.blue.opacity(0.3))
@@ -618,7 +613,7 @@ struct CameraScannerView: View {
                         )
                 }
                 
-                // Instructions
+         
                 VStack(spacing: 8) {
                     Text("Position prescription text within the frame")
                         .font(.headline)
@@ -635,7 +630,7 @@ struct CameraScannerView: View {
                 
                 Spacer()
                 
-                // Scan Button
+      
                 Button(action: {
                     isScanning = true
                     scanner.startScanning { text in
@@ -681,7 +676,7 @@ struct CameraScannerView: View {
     }
 }
 
-// MARK: - Camera View
+
 struct CameraView: UIViewRepresentable {
     let scanner: TextScanner
     
@@ -692,14 +687,14 @@ struct CameraView: UIViewRepresentable {
     }
     
     func updateUIView(_ uiView: UIView, context: Context) {
-        // Setup camera when view appears
+      
         DispatchQueue.main.async {
             self.scanner.setupCamera(on: uiView)
         }
     }
 } 
 
-// MARK: - Prescription List Previews
+
 #Preview("Prescription List") {
     PrescriptionListView()
         .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
@@ -760,5 +755,3 @@ struct CameraView: UIViewRepresentable {
 #Preview("Empty State View - Filter") {
     EmptyStateView(searchText: "", selectedFilter: .delayed)
 }
-// Prescription scanning functionality
-// Integration with camera and OCR

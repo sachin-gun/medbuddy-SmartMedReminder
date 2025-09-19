@@ -72,7 +72,7 @@ struct DashboardView: View {
                     .padding(.bottom, 24)
                 }
                 
-                // Status Card
+      
                 HStack {
                     ZStack {
                         Circle()
@@ -95,8 +95,7 @@ struct DashboardView: View {
                 .background(.ultraThinMaterial)
                 .cornerRadius(20)
                 .shadow(color: status.color.opacity(0.08), radius: 8, x: 0, y: 4)
-                
-                // Enhanced Stats Cards
+
                 VStack(spacing: 16) {
                     HStack(spacing: 16) {
                         EnhancedStatCard(
@@ -135,7 +134,7 @@ struct DashboardView: View {
                     }
                 }
                 
-                // Delayed Prescriptions Section
+  
                 if !delayedPrescriptions.isEmpty {
                     VStack(alignment: .leading, spacing: 16) {
                         HStack {
@@ -170,7 +169,7 @@ struct DashboardView: View {
                     )
                 }
                 
-                // Upcoming Prescriptions Section
+ 
                 if !upcomingPrescriptions.isEmpty {
                     VStack(alignment: .leading, spacing: 16) {
                         HStack {
@@ -205,7 +204,7 @@ struct DashboardView: View {
                     )
                 }
                 
-                // Next Prescription Highlight
+    
                 if let next = nextPrescription {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
@@ -244,7 +243,7 @@ struct DashboardView: View {
                     .shadow(color: .blue.opacity(0.07), radius: 8, x: 0, y: 2)
                 }
                 
-                // Recent History Section
+   
                 if !completedPrescriptions.isEmpty {
                     VStack(alignment: .leading, spacing: 16) {
                         HStack {
@@ -286,7 +285,7 @@ struct DashboardView: View {
         do {
             try viewContext.save()
         } catch {
-            // Handle error
+ 
         }
     }
 }
@@ -301,7 +300,7 @@ struct EnhancedStatCard: View {
     
     var body: some View {
         VStack(spacing: 12) {
-            // Icon with gradient background
+    
             ZStack {
                 Circle()
                     .fill(LinearGradient(gradient: Gradient(colors: gradient), startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -312,13 +311,11 @@ struct EnhancedStatCard: View {
                     .font(.system(size: 24, weight: .semibold))
                     .foregroundColor(.white)
             }
-            
-            // Value
+   
             Text("\(value)")
                 .font(.system(size: 28, weight: .bold, design: .rounded))
                 .foregroundColor(color)
-            
-            // Title
+
             Text(title)
                 .font(.system(size: 12, weight: .medium, design: .rounded))
                 .foregroundColor(.primary)
@@ -336,7 +333,7 @@ struct EnhancedStatCard: View {
     }
 }
 
-// MARK: - Prescription Card Components
+
 struct DelayedPrescriptionCard: View {
     let prescription: Prescription
     let onComplete: () -> Void
@@ -494,7 +491,7 @@ struct CompletedPrescriptionCard: View {
     }
 }
 
-// Helper for rounded corners
+
 extension View {
     func cornerRadius(_ radius: CGFloat, corners: UIRectCorner) -> some View {
         clipShape( RoundedCorner(radius: radius, corners: corners) )
@@ -510,7 +507,7 @@ struct RoundedCorner: Shape {
     }
 }
 
-// MARK: - Dashboard Previews
+
 #Preview("Dashboard") {
     DashboardView()
         .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
@@ -587,5 +584,3 @@ struct RoundedCorner: Shape {
         .padding()
         .background(Color(.systemGroupedBackground))
 } 
-// Updated dashboard with better UI components
-// Added quick access shortcuts

@@ -11,18 +11,18 @@ import SwiftUI
 
 struct MedBuddyAttributes: ActivityAttributes {
     public struct ContentState: Codable, Hashable {
-        // Dynamic stateful properties about your activity go here!
+    
         var emoji: String
     }
 
-    // Fixed non-changing properties about your activity go here!
+
     var name: String
 }
 
 struct MedBuddyLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: MedBuddyAttributes.self) { context in
-            // Lock screen/banner UI goes here
+        
             VStack {
                 Text("Hello \(context.state.emoji)")
             }
@@ -31,8 +31,7 @@ struct MedBuddyLiveActivity: Widget {
 
         } dynamicIsland: { context in
             DynamicIsland {
-                // Expanded UI goes here.  Compose the expanded UI through
-                // various regions, like leading/trailing/center/bottom
+
                 DynamicIslandExpandedRegion(.leading) {
                     Text("Leading")
                 }
@@ -41,7 +40,7 @@ struct MedBuddyLiveActivity: Widget {
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     Text("Bottom \(context.state.emoji)")
-                    // more content
+      
                 }
             } compactLeading: {
                 Text("L")
@@ -78,5 +77,4 @@ extension MedBuddyAttributes.ContentState {
     MedBuddyAttributes.ContentState.smiley
     MedBuddyAttributes.ContentState.starEyes
 }
-// Widget functionality for MedBuddy
-// Live activities and app intents
+

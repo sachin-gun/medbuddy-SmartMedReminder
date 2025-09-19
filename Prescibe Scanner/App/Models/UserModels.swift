@@ -7,7 +7,7 @@
 
 import Foundation
 
-// MARK: - User Profile Model
+
 struct UserProfile {
     let id: String
     let email: String
@@ -17,21 +17,21 @@ struct UserProfile {
     let pictureURL: URL?
 }
 
-// MARK: - User Health Data Model
+
 struct UserHealthData {
     let email: String
     let name: String
     let age: Int
     let gender: Gender
-    let height: Double // in cm
-    let weight: Double // in kg
+    let height: Double
+    let weight: Double
     let bloodType: BloodType
     let allergies: [String]
     let medicalConditions: [String]
     let emergencyContact: EmergencyContactData
 }
 
-// MARK: - Gender Enum
+
 enum Gender: String, CaseIterable {
     case male = "male"
     case female = "female"
@@ -44,7 +44,6 @@ enum Gender: String, CaseIterable {
     }
 }
 
-// MARK: - Blood Type Enum
 enum BloodType: String, CaseIterable {
     case aPositive = "A+"
     case aNegative = "A-"
@@ -61,7 +60,7 @@ enum BloodType: String, CaseIterable {
     }
 }
 
-// MARK: - Emergency Contact Data Model
+
 struct EmergencyContactData {
     let name: String
     let phone: String

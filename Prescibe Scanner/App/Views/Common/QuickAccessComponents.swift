@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-// MARK: - Quick Access Card Component
+
 struct QuickAccessCard: View {
     let title: String
     let number: String
@@ -51,7 +51,7 @@ struct QuickAccessCard: View {
     }
 }
 
-// MARK: - Simple Doctor Specialty Card Component (for LoginView)
+
 struct SimpleDoctorSpecialtyCard: View {
     let specialty: String
     
@@ -89,7 +89,7 @@ struct SimpleDoctorSpecialtyCard: View {
 
 
 
-// MARK: - Emergency Contact Row Component
+
 struct EmergencyContactRow: View {
     let contact: EmergencyContact
     
@@ -132,7 +132,7 @@ struct EmergencyContactRow: View {
 
 
 
-// MARK: - Quick Emergency Card Component
+
 struct QuickEmergencyCard: View {
     let title: String
     let number: String
@@ -182,7 +182,7 @@ struct QuickEmergencyCard: View {
     }
 }
 
-// MARK: - Emergency Contact Card Component
+
 struct EmergencyContactCard: View {
     let name: String
     let phone: String
@@ -196,7 +196,7 @@ struct EmergencyContactCard: View {
             }
         }) {
             HStack(spacing: 16) {
-                // Icon
+        
                 ZStack {
                     Circle()
                         .fill(isDefault ? Color.red.opacity(0.1) : Color.blue.opacity(0.1))
@@ -207,7 +207,7 @@ struct EmergencyContactCard: View {
                         .foregroundColor(isDefault ? .red : .blue)
                 }
                 
-                // Contact Info
+
                 VStack(alignment: .leading, spacing: 4) {
                     Text(name)
                         .font(.system(size: 16, weight: .semibold))
@@ -223,8 +223,7 @@ struct EmergencyContactCard: View {
                 }
                 
                 Spacer()
-                
-                // Call Button
+
                 Button(action: {
                     if let url = URL(string: "tel://\(phone)") {
                         UIApplication.shared.open(url)

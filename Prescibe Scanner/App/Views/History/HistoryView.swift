@@ -49,7 +49,7 @@ struct HistoryItemView: View {
     
     var body: some View {
         HStack(alignment: .top, spacing: 16) {
-            // Status Icon
+
             ZStack {
                 Circle()
                     .fill(
@@ -70,7 +70,7 @@ struct HistoryItemView: View {
                     .foregroundColor(.green)
             }
             
-            // Content
+  
             VStack(alignment: .leading, spacing: 6) {
                 Text(prescription.name ?? "No Name")
                     .font(.system(size: 18, weight: .semibold))
@@ -129,7 +129,7 @@ struct HistoryItemView: View {
     }
 }
 
-// MARK: - History View Previews
+
 #Preview("History View - Empty") {
     HistoryView()
         .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
@@ -139,7 +139,7 @@ struct HistoryItemView: View {
     HistoryView()
         .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
         .onAppear {
-            // Add some sample completed prescriptions
+          
             let context = PersistenceController.preview.container.viewContext
             let prescription = Prescription(context: context)
             prescription.id = UUID()
@@ -157,5 +157,4 @@ struct HistoryItemView: View {
             
             try? context.save()
         }
-} // History tracking for prescriptions
-// Search and filter functionality
+}

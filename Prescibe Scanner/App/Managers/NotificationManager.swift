@@ -26,7 +26,7 @@ class NotificationManager: NSObject, ObservableObject {
                 self.isAuthorized = granted
                 if granted {
                     print("Notification permission granted")
-                    // Register for remote notifications
+
                     DispatchQueue.main.async {
                         UIApplication.shared.registerForRemoteNotifications()
                     }
@@ -45,7 +45,7 @@ class NotificationManager: NSObject, ObservableObject {
             return 
         }
         
-        // Remove any existing notification for this prescription
+
         cancelNotification(for: prescription)
         
         let content = UNMutableNotificationContent()
@@ -54,8 +54,7 @@ class NotificationManager: NSObject, ObservableObject {
         content.sound = .default
         content.badge = 1
         content.categoryIdentifier = "PRESCRIPTION_REMINDER"
-        
-        // Create date components for the trigger
+
         let calendar = Calendar.current
         let components = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
         
@@ -79,7 +78,7 @@ class NotificationManager: NSObject, ObservableObject {
             return 
         }
         
-        // Remove any existing notification for this prescription
+
         cancelNotification(for: prescription)
         
         let content = UNMutableNotificationContent()
@@ -89,13 +88,13 @@ class NotificationManager: NSObject, ObservableObject {
         content.badge = 1
         content.categoryIdentifier = "PRESCRIPTION_REMINDER"
         
-        // Create repeating trigger based on prescription settings
+
         let components = Calendar.current.dateComponents([.hour, .minute], from: date)
         
-        // If prescription has repeat settings, use them
+
          let repeatDays = prescription.repeatDays
         if repeatDays > 0 {
-            // Repeat every X days
+
             let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
             let request = UNNotificationRequest(identifier: "\(id)_repeating", content: content, trigger: trigger)
             
@@ -107,7 +106,7 @@ class NotificationManager: NSObject, ObservableObject {
                 }
             }
         } else {
-            // One-time notification
+
             let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
             let request = UNNotificationRequest(identifier: id, content: content, trigger: trigger)
             
@@ -139,11 +138,9 @@ class NotificationManager: NSObject, ObservableObject {
         }
     }
     
-    // Handle notification when app is in foreground
+
     func handleForegroundNotification(_ notification: UNNotification) {
         print("Received foreground notification: \(notification.request.content.title)")
-        // You can show an in-app alert here if needed
+
     }
 } 
-// Notification system for medication reminders
-// Calendar integration added

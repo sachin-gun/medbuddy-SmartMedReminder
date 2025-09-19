@@ -32,24 +32,21 @@ struct UserProfileView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 24) {
-                    // Profile Header
+          
                     profileHeaderSection
                     
-                    // Google Account Info (if signed in with Google)
+ 
                     if let googleProfile = loginManager.userProfile {
                         googleAccountSection(profile: googleProfile)
                     }
                     
-                    // User Info Section
+         
                     userInfoSection
-                    
-                    // Settings Section
+         
                     settingsSection
-                    
-                    // Support Section
+      
                     supportSection
-                    
-                    // Sign Out Section
+
                     signOutSection
                 }
                 .padding(.horizontal, 20)
@@ -80,7 +77,7 @@ struct UserProfileView: View {
             }
             .alert("Profile Picture", isPresented: $showingImagePickerAlert) {
                 Button("Camera") {
-                    // Handle camera
+        
                 }
                 Button("Photo Library") {
                     showingImagePicker = true
@@ -107,10 +104,10 @@ struct UserProfileView: View {
         }
     }
     
-    // MARK: - Profile Header Section
+
     private var profileHeaderSection: some View {
         VStack(spacing: 24) {
-            // Profile Image
+
             Button(action: { showingImagePickerAlert = true }) {
                 ZStack {
                     if let image = profileImage {
@@ -144,7 +141,7 @@ struct UserProfileView: View {
                             )
                     }
                     
-                    // Edit indicator
+    
                     VStack {
                         Spacer()
                         HStack {
@@ -162,8 +159,7 @@ struct UserProfileView: View {
                 }
             }
             .buttonStyle(.plain)
-            
-            // Profile Info
+
             VStack(spacing: 8) {
                 if isEditing {
                     TextField("Enter your name", text: $name)
@@ -183,8 +179,7 @@ struct UserProfileView: View {
         }
         .padding(.vertical, 20)
     }
-    
-    // MARK: - Google Account Section
+
     private func googleAccountSection(profile: UserProfile) -> some View {
         ModernCard {
             VStack(spacing: 16) {
@@ -232,8 +227,7 @@ struct UserProfileView: View {
             }
         }
     }
-    
-    // MARK: - User Info Section
+
     private var userInfoSection: some View {
         ModernCard {
             VStack(spacing: 16) {
@@ -271,7 +265,7 @@ struct UserProfileView: View {
         }
     }
     
-    // MARK: - Settings Section
+
     private var settingsSection: some View {
         ModernCard {
             VStack(spacing: 16) {
@@ -291,7 +285,7 @@ struct UserProfileView: View {
                         title: "Notifications",
                         subtitle: "Manage your notification preferences",
                         action: {
-                            // Handle notifications
+                 
                         }
                     )
                     
@@ -303,7 +297,7 @@ struct UserProfileView: View {
                         title: "Privacy & Security",
                         subtitle: "Manage your privacy settings",
                         action: {
-                            // Handle privacy
+                
                         }
                     )
                     
@@ -315,7 +309,7 @@ struct UserProfileView: View {
                         title: "Data & Storage",
                         subtitle: "Manage your data and storage",
                         action: {
-                            // Handle data
+              
                         }
                     )
                 }
@@ -323,7 +317,7 @@ struct UserProfileView: View {
         }
     }
     
-    // MARK: - Support Section
+
     private var supportSection: some View {
         ModernCard {
             VStack(spacing: 16) {
@@ -374,8 +368,7 @@ struct UserProfileView: View {
             }
         }
     }
-    
-    // MARK: - Sign Out Section
+
     private var signOutSection: some View {
         ModernCard {
             VStack(spacing: 16) {
@@ -404,7 +397,7 @@ struct UserProfileView: View {
         }
     }
     
-    // MARK: - Helper Methods
+
     private func loadUserData() {
         if let user = user {
             name = user.name ?? ""
@@ -426,7 +419,7 @@ struct UserProfileView: View {
         do {
             try viewContext.save()
         } catch {
-            // Handle error
+      
         }
     }
     
@@ -439,7 +432,7 @@ struct UserProfileView: View {
     }
 }
 
-// MARK: - Modern Components
+
 struct ModernCard<Content: View>: View {
     let content: Content
     
@@ -514,7 +507,7 @@ struct ModernSettingsRow: View {
     }
 }
 
-// MARK: - Privacy Policy View
+
 struct PrivacyPolicyView: View {
     @Environment(\.dismiss) private var dismiss
     
@@ -576,7 +569,7 @@ struct PrivacyPolicyView: View {
     }
 }
 
-// MARK: - Help View
+
 struct HelpView: View {
     @Environment(\.dismiss) private var dismiss
     
@@ -687,7 +680,7 @@ struct HelpSection: View {
     }
 }
 
-// MARK: - Image Picker
+
 struct ImagePicker: UIViewControllerRepresentable {
     @Binding var image: UIImage?
     @Environment(\.dismiss) private var dismiss
@@ -723,7 +716,7 @@ struct ImagePicker: UIViewControllerRepresentable {
     }
 }
 
-// MARK: - Previews
+
 #Preview("User Profile View") {
     UserProfileView(loginManager: LoginManager())
 }
@@ -735,5 +728,3 @@ struct ImagePicker: UIViewControllerRepresentable {
 #Preview("Help View") {
     HelpView()
 } 
-// User profile management
-// Settings and preferences

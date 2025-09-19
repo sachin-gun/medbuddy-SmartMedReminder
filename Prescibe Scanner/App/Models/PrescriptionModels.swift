@@ -9,7 +9,7 @@ import Foundation
 import CoreData
 import SwiftUI
 
-// MARK: - Prescription Filter Enum
+
 enum PrescriptionFilter: CaseIterable {
     case all
     case active

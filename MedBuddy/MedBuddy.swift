@@ -8,7 +8,7 @@
 import WidgetKit
 import SwiftUI
 
-// MARK: - Widget Data Models
+
 struct MedicationReminder {
     let name: String
     let time: String
@@ -24,7 +24,7 @@ struct PrescriptionInfo {
     let emergencyContact: String
 }
 
-// MARK: - Sample Data
+
 struct SampleData {
     static let medications = [
         MedicationReminder(name: "Paracetamol", time: "9:00 AM", dosage: "500mg", isTaken: true, icon: "pills.fill"),
@@ -40,7 +40,7 @@ struct SampleData {
     )
 }
 
-// MARK: - Timeline Provider
+
 struct Provider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> SimpleEntry {
         SimpleEntry(date: Date(), configuration: ConfigurationAppIntent())
@@ -53,7 +53,7 @@ struct Provider: AppIntentTimelineProvider {
     func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
         var entries: [SimpleEntry] = []
 
-        // Generate a timeline with entries every 4 hours to show medication updates
+
         let currentDate = Date()
         for hourOffset in 0 ..< 6 {
             let entryDate = Calendar.current.date(byAdding: .hour, value: hourOffset * 4, to: currentDate)!
@@ -70,7 +70,7 @@ struct SimpleEntry: TimelineEntry {
     let configuration: ConfigurationAppIntent
 }
 
-// MARK: - Main Widget View
+
 struct MedBuddyEntryView : View {
     var entry: Provider.Entry
     @Environment(\.widgetFamily) var family
@@ -89,13 +89,13 @@ struct MedBuddyEntryView : View {
     }
 }
 
-// MARK: - Small Widget View
+
 struct SmallWidgetView: View {
     let entry: SimpleEntry
     
     var body: some View {
         ZStack {
-            // Background gradient
+  
             LinearGradient(
                 colors: [Color.blue.opacity(0.8), Color.purple.opacity(0.6)],
                 startPoint: .topLeading,
@@ -103,7 +103,7 @@ struct SmallWidgetView: View {
             )
             
             VStack(spacing: 8) {
-                // Header
+            
                 HStack {
                     Image(systemName: "pills.fill")
                         .font(.system(size: 20, weight: .bold))
@@ -118,7 +118,7 @@ struct SmallWidgetView: View {
                 
                 Spacer()
                 
-                // Next medication
+             
                 VStack(spacing: 4) {
                     Text("Next Dose")
                         .font(.system(size: 10, weight: .medium))
@@ -136,7 +136,7 @@ struct SmallWidgetView: View {
                 
                 Spacer()
                 
-                // Medication count
+    
                 HStack {
                     Image(systemName: "pills")
                         .font(.system(size: 12))
@@ -152,17 +152,17 @@ struct SmallWidgetView: View {
     }
 }
 
-// MARK: - Medium Widget View
+
 struct MediumWidgetView: View {
     let entry: SimpleEntry
     
     var body: some View {
         ZStack {
-            // Background
+        
             Color(.systemBackground)
             
             VStack(spacing: 0) {
-                // Header
+
                 HStack {
                     HStack(spacing: 8) {
                         Image(systemName: "pills.fill")
@@ -186,9 +186,9 @@ struct MediumWidgetView: View {
                 Divider()
                     .padding(.horizontal, 16)
                 
-                // Content
+        
                 HStack(spacing: 16) {
-                    // Left side - Next medication
+         
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Next Dose")
                             .font(.system(size: 12, weight: .medium))
@@ -203,7 +203,7 @@ struct MediumWidgetView: View {
                             .foregroundColor(.blue)
                         
                         Button("Mark Taken") {
-                            // Widget action
+
                         }
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundColor(.white)
@@ -213,7 +213,7 @@ struct MediumWidgetView: View {
                         .cornerRadius(8)
                     }
                     
-                    // Right side - Quick info
+
                     VStack(alignment: .leading, spacing: 8) {
                         InfoRow(icon: "pills", title: "Total Meds", value: "\(SampleData.prescriptionInfo.totalMedications)")
                         InfoRow(icon: "calendar", title: "Refill", value: SampleData.prescriptionInfo.refillDate ?? "N/A")
@@ -227,17 +227,17 @@ struct MediumWidgetView: View {
     }
 }
 
-// MARK: - Large Widget View
+
 struct LargeWidgetView: View {
     let entry: SimpleEntry
     
     var body: some View {
         ZStack {
-            // Background
+ 
             Color(.systemBackground)
             
             VStack(spacing: 0) {
-                // Header
+
                 HStack {
                     HStack(spacing: 8) {
                         Image(systemName: "pills.fill")
@@ -261,7 +261,7 @@ struct LargeWidgetView: View {
                 Divider()
                     .padding(.horizontal, 20)
                 
-                // Today's Schedule
+   
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Today's Schedule")
                         .font(.system(size: 16, weight: .semibold))
@@ -277,7 +277,7 @@ struct LargeWidgetView: View {
                 Divider()
                     .padding(.horizontal, 20)
                 
-                // Quick Actions
+
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Quick Actions")
                         .font(.system(size: 16, weight: .semibold))
@@ -311,7 +311,7 @@ struct LargeWidgetView: View {
     }
 }
 
-// MARK: - Supporting Views
+
 struct InfoRow: View {
     let icon: String
     let title: String
@@ -343,18 +343,16 @@ struct MedicationRow: View {
     
     var body: some View {
         HStack(spacing: 12) {
-            // Status indicator
+  
             Circle()
                 .fill(medication.isTaken ? Color.green : Color.orange)
                 .frame(width: 8, height: 8)
-            
-            // Medication icon
+
             Image(systemName: medication.icon)
                 .font(.system(size: 16))
                 .foregroundColor(.blue)
                 .frame(width: 24)
-            
-            // Medication info
+
             VStack(alignment: .leading, spacing: 2) {
                 Text(medication.name)
                     .font(.system(size: 14, weight: .semibold))
@@ -366,8 +364,7 @@ struct MedicationRow: View {
             }
             
             Spacer()
-            
-            // Status
+
             Text(medication.isTaken ? "Taken" : "Due")
                 .font(.system(size: 12, weight: .medium))
                 .foregroundColor(medication.isTaken ? .green : .orange)
@@ -403,7 +400,6 @@ struct QuickActionButton: View {
     }
 }
 
-// MARK: - Widget Configuration
 struct MedBuddy: Widget {
     let kind: String = "MedBuddy"
 
@@ -418,7 +414,7 @@ struct MedBuddy: Widget {
     }
 }
 
-// MARK: - Preview
+
 #Preview(as: .systemSmall) {
     MedBuddy()
 } timeline: {

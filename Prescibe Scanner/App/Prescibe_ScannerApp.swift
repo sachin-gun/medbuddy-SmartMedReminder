@@ -18,10 +18,10 @@ struct Prescibe_ScannerApp: App {
     init() {
         FirebaseApp.configure()
         
-        // Request notification permissions immediately
+     
         NotificationManager.shared.requestPermission()
         
-        // Request camera permissions
+
         AVCaptureDevice.requestAccess(for: .video) { granted in
             print("Camera permission granted: \(granted)")
         }
@@ -43,7 +43,7 @@ struct Prescibe_ScannerApp: App {
             }
             .animation(.easeInOut(duration: 0.5), value: showingSplash)
             .onAppear {
-                // Show splash for 2.5 seconds
+              
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
                     withAnimation {
                         showingSplash = false
@@ -53,5 +53,4 @@ struct Prescibe_ScannerApp: App {
         }
     }
 }
-// Final optimizations and bug fixes
-// Ready for production release
+
